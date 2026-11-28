@@ -96,6 +96,59 @@ body:before{opacity:0}
 .info,.button-primary,.nav-link,.text-link{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media(hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
 @media(prefers-reduced-motion:reduce){.hero:before,.orbit,.orbit-two,.ticker-track,.scroll-cue span,.statement-wrap:after{animation:none!important}.cursor-dot,.cursor-ring{display:none!important}}
+
+/* --- Visible hero composition: shield, hierarchy and depth --- */
+.hero{isolation:isolate;min-height:100svh;position:relative}
+.hero:after{z-index:-1}
+.hero-grid{z-index:-1}
+.hero-art{
+  z-index:0;
+  top:47%;
+  right:2.5%;
+  width:min(51vw,760px);
+  opacity:1;
+  transform:translateY(-50%);
+  filter:drop-shadow(0 28px 80px #39c65324);
+}
+.hero-art:before{
+  content:"";
+  position:absolute;
+  inset:12%;
+  border:1px solid #9bf5a022;
+  border-radius:50%;
+  box-shadow:0 0 90px #43d45a16,inset 0 0 80px #43d45a0b;
+  pointer-events:none;
+}
+.orbit{border-color:#9af6a06b;box-shadow:0 0 55px #4bd65b16,inset 0 0 55px #4bd65b0d}
+.orbit:before,.orbit:after{border-color:#b4ffb43b}
+.orbit-two{border-color:#b5ffb34a}
+.sigil{
+  inset:21%;
+  border:1px solid #a5f6a52b;
+  background:radial-gradient(circle,#6be67b30 0,#2b9d4620 42%,transparent 72%);
+  box-shadow:0 0 80px #47d85b1c,inset 0 0 45px #7af18412;
+}
+.sigil svg{width:76%;height:76%;filter:drop-shadow(0 0 12px #71eb7b35)}
+.hero-copy{z-index:3;max-width:790px}
+.hero-index,.scroll-cue{z-index:3}
+.hero h1{font-size:clamp(5.2rem,11.5vw,11.5rem);line-height:.79;letter-spacing:-.085em}
+.hero-sub{max-width:470px}
+.hero-actions{gap:30px}
+.hero .button-primary{box-shadow:0 15px 42px #40d25530,inset 0 1px #ffffffa0}
+.hero .button-primary:hover{box-shadow:0 22px 58px #40d25540}
+.section-head{margin-bottom:66px}
+.statement-wrap{border-radius:5px}
+.info{border-radius:5px}
+@media(max-width:850px){
+ .hero-art{right:-12%;top:48%;width:78vw;opacity:.62}
+ .hero-copy{max-width:720px}
+}
+@media(max-width:560px){
+ .hero-art{right:-35%;top:49%;width:105vw;opacity:.38}
+ .hero h1{font-size:clamp(4.8rem,20vw,7.5rem)}
+ .hero-copy{max-width:100%}
+}
+
 </style>
 </head>
 <body>
