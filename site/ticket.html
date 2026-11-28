@@ -49,7 +49,7 @@ document.querySelector('#lang-en').addEventListener('click',()=>setLanguage('en'
 form.addEventListener('submit',e=>{
  e.preventDefault();
  nonceField.value=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- form.action=SCRIPT_URL;button.disabled=true;status.textContent=currentLang==='fa'?'در حال ارسال درخواست…':'Sending your ticket…';form.submit();
+ form.action=SCRIPT_URL;button.disabled=true;status.textContent=currentLang==='fa'?'در حال ارسال درخواست…':'Sending your ticket…';HTMLFormElement.prototype.submit.call(form);
 });
 addEventListener('message',e=>{
  if(!e.data || typeof e.data!=='object' || e.data.nonce!==nonceField.value)return;
