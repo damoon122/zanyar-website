@@ -12,24 +12,24 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;min-height:100vh;padding:32px 18px;display:grid;place-items:center}
 main{width:min(100%,680px)}a{color:var(--gold);text-decoration:none}.back{display:inline-block;margin-bottom:32px}.eyebrow{text-transform:uppercase;letter-spacing:.3em;color:var(--gold);font-size:11px}.serif{font:clamp(2.8rem,8vw,5rem)/1.05 'Playfair Display',serif;margin:14px 0}.intro{color:var(--muted);line-height:1.7;margin-bottom:30px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,36px)}
 label{display:block;font-size:.9rem;margin:0 0 9px}input,select,textarea{width:100%;background:#10100f;border:1px solid var(--line);border-radius:9px;padding:13px 14px;color:var(--fg);font:inherit;margin-bottom:20px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:150px;resize:vertical}button{border:0;border-radius:999px;padding:14px 23px;background:var(--gold);color:#17140f;font:600 1rem 'DM Sans';cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint{font-size:.82rem;color:var(--muted);line-height:1.6;margin:0 0 20px}.status{min-height:24px;margin-top:18px;line-height:1.6;color:var(--gold)}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:25px}
-</style>
+.lang-switch{position:fixed;top:18px;right:20px;z-index:10;display:flex;gap:7px}.lang-switch button{background:#191917;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:500 13px 'DM Sans';cursor:pointer}.lang-switch button.active{border-color:var(--gold);color:var(--gold)}[dir=rtl] .lang-switch{right:auto;left:20px}[dir=rtl] main{text-align:right}[dir=rtl] input,[dir=rtl] textarea,[dir=rtl] select{text-align:right}@media(max-width:600px){.lang-switch{top:10px;right:10px}[dir=rtl] .lang-switch{left:10px}}\n</style>
 </head>
 <body>
 <main>
-<a class="back" href="./">← Back to homepage</a>
-<div class="eyebrow">Private enquiry</div>
-<h1 class="serif">Submit a ticket.</h1>
-<p class="intro">Send a question or request and it will be delivered privately. Please do not include identity numbers, bank details, passwords, or copies of sensitive documents.</p>
+<a class="back" id="back" href="./">← Back to homepage</a>
+<div class="eyebrow" id="eyebrow">Private enquiry</div>
+<h1 class="serif" id="heading">Submit a ticket.</h1>
+<p class="intro" id="intro">Send a question or request and it will be delivered privately. Please do not include identity numbers, bank details, passwords, or copies of sensitive documents.</p>
 <section class="panel">
 <form id="ticketForm" method="post" target="ticketFrame">
-<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
-<div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
-<div><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="35"></div>
-<div><label for="category">What is this about?</label><select id="category" name="category" required><option value="">Choose a topic</option><option>General insurance question</option><option>Existing policy question</option><option>Request for guidance</option><option>Other</option></select></div>
-<div><label for="message">How can we help?</label><textarea id="message" name="message" maxlength="2500" required placeholder="Briefly describe your question or request…"></textarea></div>
+<div><label for="name" id="nameLabel">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+<div><label for="email" id="emailLabel">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+<div><label for="phone" id="phoneLabel">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="35"></div>
+<div><label for="category" id="categoryLabel">What is this about?</label><select id="category" name="category" required><option value="" id="choose">Choose a topic</option><option value="General insurance question" id="topic1">General insurance question</option><option value="Existing policy question" id="topic2">Existing policy question</option><option value="Request for guidance" id="topic3">Request for guidance</option><option value="Other" id="topic4">Other</option></select></div>
+<div><label for="message" id="messageLabel">How can we help?</label><textarea id="message" name="message" maxlength="2500" required placeholder="Briefly describe your question or request…"></textarea></div>
 <div class="trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <input type="hidden" id="nonce" name="nonce">
-<p class="hint">Your details are used only to respond to this request. Please share only the information needed to explain your question.</p>
+<p class="hint" id="hint">Your details are used only to respond to this request. Please share only the information needed to explain your question.</p>
 <button id="submit" type="submit">Send ticket</button>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </form>
@@ -41,6 +41,9 @@ label{display:block;font-size:.9rem;margin:0 0 9px}input,select,textarea{width:1
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3sTR4uAV6uFUQQfxB86OJqKmufhhShMVTi3NlYX1UUNjV7yPM8-GpTcmKPMXiy_ds-g/exec";
 const form=document.querySelector('#ticketForm'),frame=document.querySelector('#ticketFrame'),button=document.querySelector('#submit'),status=document.querySelector('#status'),nonceField=document.querySelector('#nonce');
 document.querySelector('#year').textContent=new Date().getFullYear();
+const copy={en:{back:'← Back to homepage',eyebrow:'Private enquiry',heading:'Submit a ticket.',intro:'Send a question or request and it will be delivered privately. Please do not include identity numbers, bank details, passwords, or copies of sensitive documents.',name:'Your name',email:'Email address',phone:'Phone number (optional)',category:'What is this about?',choose:'Choose a topic',topic1:'General insurance question',topic2:'Existing policy question',topic3:'Request for guidance',topic4:'Other',message:'How can we help?',hint:'Your details are used only to respond to this request. Please share only the information needed to explain your question.',submit:'Send ticket',placeholder:'Briefly describe your question or request…'},fa:{back:'بازگشت به صفحه اصلی ←',eyebrow:'درخواست خصوصی',heading:'ارسال درخواست',intro:'پرسش یا درخواست خود را ارسال کنید تا به‌صورت خصوصی دریافت شود. لطفاً شماره ملی، اطلاعات بانکی، رمز عبور یا مدارک حساس را وارد نکنید.',name:'نام شما',email:'آدرس ایمیل',phone:'شماره تلفن (اختیاری)',category:'موضوع درخواست چیست؟',choose:'انتخاب موضوع',topic1:'پرسش عمومی درباره بیمه',topic2:'پرسش درباره بیمه‌نامه فعلی',topic3:'درخواست راهنمایی',topic4:'سایر',message:'چطور می‌توانیم کمک کنیم؟',hint:'اطلاعات شما فقط برای پاسخ به این درخواست استفاده می‌شود. فقط اطلاعات لازم برای توضیح پرسش خود را بنویسید.',submit:'ارسال درخواست',placeholder:'پرسش یا درخواست خود را کوتاه توضیح دهید…'}};
+function setLanguage(lang){const c=copy[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.querySelector('#lang-en').classList.toggle('active',lang==='en');document.querySelector('#lang-fa').classList.toggle('active',lang==='fa');for(const [id,key] of Object.entries({back:'back',eyebrow:'eyebrow',heading:'heading',intro:'intro',nameLabel:'name',emailLabel:'email',phoneLabel:'phone',categoryLabel:'category',choose:'choose',topic1:'topic1',topic2:'topic2',topic3:'topic3',topic4:'topic4',messageLabel:'message',hint:'hint',submit:'submit'}))document.getElementById(id).textContent=c[key];document.querySelector('#message').placeholder=c.placeholder;}
+document.querySelector('#lang-en').addEventListener('click',()=>setLanguage('en'));document.querySelector('#lang-fa').addEventListener('click',()=>setLanguage('fa'));
 form.addEventListener('submit',e=>{
  e.preventDefault();
  nonceField.value=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
