@@ -66,5 +66,5 @@ function doPost(e) {
 }
 
 function clean_(value, maxLength) {
-  return String(value || '').replace(/[\\u0000-\\u001f\\u007f]/g, ' ').trim().slice(0, maxLength);
+  return String(value || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maxLength);
 }
