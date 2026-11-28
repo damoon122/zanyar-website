@@ -48,7 +48,7 @@ form.addEventListener('submit',e=>{
  form.action=SCRIPT_URL;button.disabled=true;status.textContent='Sending your ticket…';form.submit();
 });
 addEventListener('message',e=>{
- if(e.source!==document.querySelector('#ticketFrame').contentWindow && e.data?.nonce!==nonceField.value)return;
+ if(e.source!==document.querySelector('#ticketFrame').contentWindow || !e.data || e.data.nonce!==nonceField.value)return;
  if(!e.data||e.data.nonce!==nonceField.value)return;
  if(e.data.type==='ticket-success'){status.textContent='Ticket received. Your reference number is '+e.data.ticketId+'.';form.reset();}
  else{status.textContent=e.data.message||'We could not send your ticket. Please try again later.';}
