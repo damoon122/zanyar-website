@@ -8,7 +8,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
 :root{--bg:#10100f;--card:#191917;--fg:#f1eee7;--muted:#aaa69c;--gold:#c5a66a;--line:#39362e;--accent:#bda06b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;overflow-x:hidden}.grain:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}a{color:inherit;text-decoration:none}.serif{font-family:'Playfair Display',serif}.hero{height:150vh;position:relative}.sticky{height:100vh;position:sticky;top:0;display:grid;place-content:center;text-align:center;overflow:hidden}.orb{position:absolute;width:65vw;height:65vw;max-width:720px;max-height:720px;border-radius:50%;background:radial-gradient(circle,#78603a55,transparent 68%);filter:blur(35px);animation:float 12s ease-in-out infinite}.hero-content{position:relative;transition:transform .2s}.eyebrow{letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-size:11px;margin-bottom:28px}.hero h1{font-size:clamp(6rem,17vw,15rem);line-height:.82;font-weight:400;letter-spacing:-.07em;margin:0}.hero h1 em{color:var(--accent);font-weight:400}.rule{height:1px;width:130px;background:var(--gold);margin:35px auto}.scrollhint{position:absolute;bottom:35px;left:50%;width:25px;height:42px;border:1px solid var(--line);border-radius:20px;transform:translateX(-50%)}.scrollhint:after{content:"";display:block;width:3px;height:7px;background:var(--gold);margin:8px auto;animation:drop 1.4s infinite}.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:10}.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;color:var(--gold);font:italic clamp(2.5rem,7vw,6rem) 'Playfair Display';white-space:nowrap}.marquee div{width:max-content;animation:marquee 28s linear infinite}.section{max-width:1100px;margin:auto;padding:150px 28px}.statement{font:300 clamp(2.5rem,6vw,5.5rem)/1.18 'Playfair Display';max-width:1000px}.word{display:inline-block;margin-right:.23em;color:#77736b;transition:color .25s}.word.on{color:var(--fg)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;min-height:205px;transition:transform .35s,border-color .35s}.info:hover{transform:translateY(-8px);border-color:var(--gold)}.num{font:3rem 'Playfair Display';color:var(--gold)}.info h3{font-size:1.35rem;font-weight:500}.info p{color:var(--muted);line-height:1.7}.cta{margin-top:0;background:var(--gold);color:#17140f;border-radius:22px;text-align:center;padding:65px 25px}.cta h3{font:clamp(2.5rem,6vw,5rem) 'Playfair Display';margin:0}.cta p{max-width:480px;margin:18px auto 0;line-height:1.7}.ticket-link{display:inline-flex;gap:12px;align-items:center;margin-top:28px;padding:14px 22px;border:1px solid #17140f;border-radius:999px;font-weight:600;transition:background .2s,color .2s}.ticket-link:hover{background:#17140f;color:var(--fg)}footer{text-align:center;border-top:1px solid var(--line);padding:35px;color:var(--muted);font-size:.85rem}.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}@keyframes float{50%{transform:translate(3%,-5%) scale(1.08)}}@keyframes drop{50%{transform:translateY(9px);opacity:.3}}@keyframes marquee{to{transform:translateX(-50%)}}@media(max-width:760px){.cards{grid-template-columns:1fr}.section{padding:95px 22px}.hero h1{font-size:22vw}.info{min-height:auto}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;overflow-x:hidden}.grain:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}a{color:inherit;text-decoration:none}.serif{font-family:'Playfair Display',serif}.hero{height:150vh;position:relative}.sticky{height:100vh;position:sticky;top:0;display:grid;place-content:center;text-align:center;overflow:hidden}.orb{position:absolute;width:65vw;height:65vw;max-width:720px;max-height:720px;border-radius:50%;background:radial-gradient(circle,#78603a55,transparent 68%);filter:blur(35px);animation:float 12s ease-in-out infinite}.hero-content{position:relative;transition:transform .2s}.eyebrow{letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-size:11px;margin-bottom:28px}.hero h1{font-size:clamp(6rem,17vw,15rem);line-height:.82;font-weight:400;letter-spacing:-.07em;margin:0}.hero h1 em{color:var(--accent);font-weight:400}.rule{height:1px;width:130px;background:var(--gold);margin:35px auto}.scrollhint{position:absolute;bottom:35px;left:50%;width:25px;height:42px;border:1px solid var(--line);border-radius:20px;transform:translateX(-50%)}.scrollhint:after{content:"";display:block;width:3px;height:7px;background:var(--gold);margin:8px auto;animation:drop 1.4s infinite}.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:10}.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;color:var(--gold);font:italic clamp(2.5rem,7vw,6rem) 'Playfair Display';white-space:nowrap}.marquee div{width:max-content;animation:marquee 28s linear infinite}.section{max-width:1100px;margin:auto;padding:150px 28px}.statement{font:300 clamp(2.5rem,6vw,5.5rem)/1.18 'Playfair Display';max-width:1000px}.word{display:inline-block;margin-right:.23em;color:#77736b;transition:color .25s}.word.on{color:var(--fg)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;min-height:205px;transition:transform .35s,border-color .35s}.info:hover{transform:translateY(-8px);border-color:var(--gold)}.num{font:3rem 'Playfair Display';color:var(--gold)}.info h3{font-size:1.35rem;font-weight:500}.info p{color:var(--muted);line-height:1.7}.cta{margin-top:0;background:var(--gold);color:#17140f;border-radius:22px;text-align:center;padding:65px 25px}.cta h3{font:clamp(2.5rem,6vw,5rem) 'Playfair Display';margin:0}.cta p{max-width:480px;margin:18px auto 0;line-height:1.7}.ticket-link{display:inline-flex;gap:12px;align-items:center;margin-top:28px;padding:14px 22px;border:1px solid #17140f;border-radius:999px;font-weight:600;transition:background .2s,color .2s}.ticket-link:hover{background:#17140f;color:var(--fg)}footer{text-align:center;border-top:1px solid var(--line);padding:35px;color:var(--muted);font-size:.85rem}.reveal{opacity:1;transform:none;transition:opacity .8s,transform .8s}.reveal.animate-in{animation:reveal-in .8s ease both}@keyframes reveal-in{from{opacity:.65;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes float{50%{transform:translate(3%,-5%) scale(1.08)}}@keyframes drop{50%{transform:translateY(9px);opacity:.3}}@keyframes marquee{to{transform:translateX(-50%)}}@media(max-width:760px){.cards{grid-template-columns:1fr}.section{padding:95px 22px}.hero h1{font-size:22vw}.info{min-height:auto}}
 .lang-switch{position:absolute;top:24px;right:26px;z-index:20;display:flex;gap:7px}.lang-switch button{background:#191917;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:500 13px 'DM Sans';cursor:pointer}.lang-switch button.active{border-color:var(--gold);color:var(--gold)}[dir=rtl] .lang-switch{right:auto;left:26px}[dir=rtl] body{text-align:right}[dir=rtl] .hero-content,[dir=rtl] .sticky,[dir=rtl] .cta{text-align:center}[dir=rtl] .marquee{text-align:left}[dir=rtl] .ticket-link{direction:rtl}@media(max-width:600px){.lang-switch{top:14px;right:14px}[dir=rtl] .lang-switch{left:14px}}\n</style>
 </head>
 <body class="grain"><div class="progress" id="progress"></div><nav class="lang-switch" aria-label="Language"><button type="button" id="lang-en" class="active">English</button><button type="button" id="lang-fa">فارسی</button></nav>
@@ -22,7 +22,70 @@
 </div></section>
 <section class="section" style="padding-top:0"><div class="cta reveal"><h3 id="ctaTitle">Insurance, made <em>clear.</em></h3><p id="ctaText">Practical guidance and straightforward explanations to help you understand your options.</p><a class="ticket-link" href="./ticket.html"><span id="ticketLinkText">Submit a ticket</span> <span aria-hidden="true">↗</span></a></div></section><footer>© <span id="year"></span> Zanyar Abbasi</footer>
 <script>
-const translations={en:{eyebrow:'Insurance advisor',marquee:'Zanyar Abbasi ✦ Insurance ✦ Guidance ✦ Zanyar Abbasi ✦ Insurance ✦ Guidance ✦ ',c1h:'Insurance guidance',c1p:'Helping people understand insurance and explore the cover that may suit their needs.',c2h:'Clear explanations',c2p:'Straightforward information to make insurance topics easier to understand.',c3h:'Personal approach',c3p:'Thoughtful guidance focused on questions, priorities, and individual circumstances.',cta:'Insurance, made ',ctae:'clear.',ctaText:'Practical guidance and straightforward explanations to help you understand your options.',ticket:'Submit a ticket'},fa:{eyebrow:'مشاور بیمه',marquee:'زانیار عباسی ✦ بیمه ✦ راهنمایی ✦ زانیار عباسی ✦ بیمه ✦ راهنمایی ✦ ',c1h:'راهنمایی بیمه',c1p:'کمک به افراد برای شناخت بیمه و بررسی پوشش متناسب با نیازهایشان.',c2h:'توضیحات روشن',c2p:'اطلاعات ساده و روشن برای درک بهتر موضوعات بیمه‌ای.',c3h:'رویکرد شخصی',c3p:'راهنمایی با توجه به پرسش‌ها، اولویت‌ها و شرایط هر فرد.',cta:'بیمه، به زبانی ',ctae:'روشن.',ctaText:'راهنمایی کاربردی و توضیحات شفاف برای شناخت گزینه‌های پیش رو.',ticket:'ارسال درخواست'}};\nconst progress=document.querySelector('#progress'),hero=document.querySelector('#heroContent');function update(){let max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%';let p=Math.min(scrollY/innerHeight,1);hero.style.transform='scale('+(1-p*.32)+') translateY('+(p*-45)+'px)';}addEventListener('scroll',update,{passive:true});update();
-const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-const st=document.querySelector('#statement');st.innerHTML=st.textContent.split(' ').map(w=>'<span class="word">'+w+'</span>').join(' ');let words=[...st.querySelectorAll('.word')];const wordObs=new IntersectionObserver(()=>{let r=st.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.45)));words.forEach((w,i)=>w.classList.toggle('on',i/words.length<p))},{threshold:[0,.1,.5,1]});wordObs.observe(st);function setLanguage(lang){const t=translations[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.querySelector('#lang-en').classList.toggle('active',lang==='en');document.querySelector('#lang-fa').classList.toggle('active',lang==='fa');document.querySelector('#eyebrow').textContent=t.eyebrow;document.querySelector('#marqueeText').textContent=t.marquee;document.querySelector('#card1h').textContent=t.c1h;document.querySelector('#card1p').textContent=t.c1p;document.querySelector('#card2h').textContent=t.c2h;document.querySelector('#card2p').textContent=t.c2p;document.querySelector('#card3h').textContent=t.c3h;document.querySelector('#card3p').textContent=t.c3p;document.querySelector('#ctaTitle').innerHTML=t.cta+'<em>'+t.ctae+'</em>';document.querySelector('#ctaText').textContent=t.ctaText;document.querySelector('#ticketLinkText').textContent=t.ticket;st.textContent=lang==='fa'?st.dataset.fa:st.dataset.en;st.innerHTML=st.textContent.split(' ').map(w=>'<span class="word">'+w+'</span>').join(' ');words=[...st.querySelectorAll('.word')];}document.querySelector('#lang-en').addEventListener('click',()=>setLanguage('en'));document.querySelector('#lang-fa').addEventListener('click',()=>setLanguage('fa'));document.querySelector('#year').textContent=new Date().getFullYear();
+(function(){
+  const $ = (s) => document.querySelector(s);
+  const progress = $('#progress');
+  const hero = $('#heroContent');
+  const statement = $('#statement');
+  const translations = {
+    en: {
+      eyebrow:'Insurance advisor',
+      marquee:'Zanyar Abbasi ✦ Insurance ✦ Guidance ✦ Zanyar Abbasi ✦ Insurance ✦ Guidance ✦ ',
+      c1h:'Insurance guidance',c1p:'Helping people understand insurance and explore the cover that may suit their needs.',
+      c2h:'Clear explanations',c2p:'Straightforward information to make insurance topics easier to understand.',
+      c3h:'Personal approach',c3p:'Thoughtful guidance focused on questions, priorities, and individual circumstances.',
+      cta:'Insurance, made ',ctae:'clear.',ctaText:'Practical guidance and straightforward explanations to help you understand your options.',
+      ticket:'Submit a ticket'
+    },
+    fa: {
+      eyebrow:'مشاور بیمه',
+      marquee:'زانیار عباسی ✦ بیمه ✦ راهنمایی ✦ زانیار عباسی ✦ بیمه ✦ راهنمایی ✦ ',
+      c1h:'راهنمایی بیمه',c1p:'کمک به افراد برای شناخت بیمه و بررسی پوشش متناسب با نیازهایشان.',
+      c2h:'توضیحات روشن',c2p:'اطلاعات ساده و روشن برای درک بهتر موضوعات بیمه‌ای.',
+      c3h:'رویکرد شخصی',c3p:'راهنمایی با توجه به پرسش‌ها، اولویت‌ها و شرایط هر فرد.',
+      cta:'بیمه، به زبانی ',ctae:'روشن.',ctaText:'راهنمایی کاربردی و توضیحات شفاف برای شناخت گزینه‌های پیش رو.',
+      ticket:'ارسال درخواست'
+    }
+  };
+  function setLanguage(lang){
+    const t=translations[lang]||translations.en;
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+    $('#lang-en').classList.toggle('active',lang==='en');
+    $('#lang-fa').classList.toggle('active',lang==='fa');
+    $('#eyebrow').textContent=t.eyebrow;
+    $('#marqueeText').textContent=t.marquee;
+    [['#card1h','c1h'],['#card1p','c1p'],['#card2h','c2h'],['#card2p','c2p'],['#card3h','c3h'],['#card3p','c3p'],['#ctaText','ctaText'],['#ticketLinkText','ticket']].forEach(([s,k])=>$(s).textContent=t[k]);
+    $('#ctaTitle').textContent='';
+    $('#ctaTitle').append(document.createTextNode(t.cta));
+    const em=document.createElement('em');em.textContent=t.ctae;$('#ctaTitle').append(em);
+    statement.textContent=lang==='fa'?statement.dataset.fa:statement.dataset.en;
+  }
+  $('#lang-en').addEventListener('click',()=>setLanguage('en'));
+  $('#lang-fa').addEventListener('click',()=>setLanguage('fa'));
+  const words=()=>{statement.innerHTML=statement.textContent.split(/\s+/).map(w=>'<span class="word">'+w+'</span>').join(' ');};
+  words();
+  function update(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.width=(max?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';
+    const p=Math.min(scrollY/Math.max(innerHeight,1),1);
+    hero.style.transform='scale('+(1-p*.32)+') translateY('+(p*-45)+'px)';
+  }
+  addEventListener('scroll',update,{passive:true});update();
+  if('IntersectionObserver' in window){
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('animate-in');revealObserver.unobserve(e.target);}
+    }),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+    const statementObserver=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting)return;
+        const spans=statement.querySelectorAll('.word');
+        spans.forEach((w,i)=>{w.style.color='var(--fg)';w.style.transitionDelay=(i*35)+'ms';});
+      });
+    },{threshold:.1});
+    statementObserver.observe(statement);
+  }
+  $('#year').textContent=new Date().getFullYear();
+})();
 </script></body></html>
