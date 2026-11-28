@@ -38,18 +38,16 @@ label{display:block;font-size:.9rem;margin:0 0 9px}input,select,textarea{width:1
 <footer>© <span id="year"></span> Zanyar Abbasi</footer>
 </main>
 <script>
-const SCRIPT_URL = "PASTE_DEPLOYED_APPS_SCRIPT_URL_HERE";
-const form=document.querySelector('#ticketForm'),button=document.querySelector('#submit'),status=document.querySelector('#status'),nonceField=document.querySelector('#nonce');
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3sTR4uAV6uFUQQfxB86OJqKmufhhShMVTi3NlYX1UUNjV7yPM8-GpTcmKPMXiy_ds-g/exec";
+const form=document.querySelector('#ticketForm'),frame=document.querySelector('#ticketFrame'),button=document.querySelector('#submit'),status=document.querySelector('#status'),nonceField=document.querySelector('#nonce');
 document.querySelector('#year').textContent=new Date().getFullYear();
 form.addEventListener('submit',e=>{
  e.preventDefault();
- if(!SCRIPT_URL.startsWith('https://script.google.com/')){status.textContent='The secure ticket inbox is not connected yet. Please try again later.';return;}
  nonceField.value=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
  form.action=SCRIPT_URL;button.disabled=true;status.textContent='Sending your ticket…';form.submit();
 });
 addEventListener('message',e=>{
- if(e.source!==document.querySelector('#ticketFrame').contentWindow || !e.data || e.data.nonce!==nonceField.value)return;
- if(!e.data||e.data.nonce!==nonceField.value)return;
+ if(e.source!==frame.contentWindow || !e.data || e.data.nonce!==nonceField.value)return;
  if(e.data.type==='ticket-success'){status.textContent='Ticket received. Your reference number is '+e.data.ticketId+'.';form.reset();}
  else{status.textContent=e.data.message||'We could not send your ticket. Please try again later.';}
  button.disabled=false;
