@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10100f">
+<meta name="description" content="Send a private enquiry to Zanyar Abbasi.">
+<meta name="robots" content="noindex,nofollow">
+<title>Submit a Ticket — Zanyar Abbasi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;600&display=swap');
+:root{--bg:#10100f;--card:#191917;--fg:#f1eee7;--muted:#aaa69c;--gold:#c5a66a;--line:#39362e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;min-height:100vh;padding:32px 18px;display:grid;place-items:center}
+main{width:min(100%,680px)}a{color:var(--gold);text-decoration:none}.back{display:inline-block;margin-bottom:32px}.eyebrow{text-transform:uppercase;letter-spacing:.3em;color:var(--gold);font-size:11px}.serif{font:clamp(2.8rem,8vw,5rem)/1.05 'Playfair Display',serif;margin:14px 0}.intro{color:var(--muted);line-height:1.7;margin-bottom:30px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,36px)}
+label{display:block;font-size:.9rem;margin:0 0 9px}input,select,textarea{width:100%;background:#10100f;border:1px solid var(--line);border-radius:9px;padding:13px 14px;color:var(--fg);font:inherit;margin-bottom:20px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:150px;resize:vertical}button{border:0;border-radius:999px;padding:14px 23px;background:var(--gold);color:#17140f;font:600 1rem 'DM Sans';cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint{font-size:.82rem;color:var(--muted);line-height:1.6;margin:0 0 20px}.status{min-height:24px;margin-top:18px;line-height:1.6;color:var(--gold)}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:25px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Back to homepage</a>
+<div class="eyebrow">Private enquiry</div>
+<h1 class="serif">Submit a ticket.</h1>
+<p class="intro">Send a question or request and it will be delivered privately. Please do not include identity numbers, bank details, passwords, or copies of sensitive documents.</p>
+<section class="panel">
+<form id="ticketForm" method="post" target="ticketFrame">
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+<div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+<div><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="35"></div>
+<div><label for="category">What is this about?</label><select id="category" name="category" required><option value="">Choose a topic</option><option>General insurance question</option><option>Existing policy question</option><option>Request for guidance</option><option>Other</option></select></div>
+<div><label for="message">How can we help?</label><textarea id="message" name="message" maxlength="2500" required placeholder="Briefly describe your question or request…"></textarea></div>
+<div class="trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" id="nonce" name="nonce">
+<p class="hint">Your details are used only to respond to this request. Please share only the information needed to explain your question.</p>
+<button id="submit" type="submit">Send ticket</button>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+<iframe name="ticketFrame" id="ticketFrame" title="Ticket submission response" hidden></iframe>
+</section>
+<footer>© <span id="year"></span> Zanyar Abbasi</footer>
+</main>
+<script>
+const SCRIPT_URL = "PASTE_DEPLOYED_APPS_SCRIPT_URL_HERE";
+const form=document.querySelector('#ticketForm'),button=document.querySelector('#submit'),status=document.querySelector('#status'),nonceField=document.querySelector('#nonce');
+document.querySelector('#year').textContent=new Date().getFullYear();
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!SCRIPT_URL.startsWith('https://script.google.com/')){status.textContent='The secure ticket inbox is not connected yet. Please try again later.';return;}
+ nonceField.value=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ form.action=SCRIPT_URL;button.disabled=true;status.textContent='Sending your ticket…';form.submit();
+});
+addEventListener('message',e=>{
+ if(e.source!==document.querySelector('#ticketFrame').contentWindow && e.data?.nonce!==nonceField.value)return;
+ if(!e.data||e.data.nonce!==nonceField.value)return;
+ if(e.data.type==='ticket-success'){status.textContent='Ticket received. Your reference number is '+e.data.ticketId+'.';form.reset();}
+ else{status.textContent=e.data.message||'We could not send your ticket. Please try again later.';}
+ button.disabled=false;
+});
+</script>
+</body></html>
