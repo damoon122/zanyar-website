@@ -58,5 +58,8 @@ addEventListener('message',e=>{
  else{status.textContent=currentLang==='fa'?'ارسال درخواست انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.':(e.data.message||'We could not send your ticket. Please try again later.');}
  button.disabled=false;
 });
+
+// Estimate the active display refresh cadence. requestAnimationFrame is already synchronized by the browser compositor; this measurement lets motion tuning respond to the actual delivered frame cadence.
+(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let samples=[],last=0,frames=0;function tick(t){if(last){const d=t-last;if(d>4&&d<40)samples.push(d)}last=t;frames++;if(frames<100){requestAnimationFrame(tick);return}samples.sort((a,b)=>a-b);const median=samples.length?samples[Math.floor(samples.length/2)]:16.67;const hz=Math.max(30,Math.min(240,Math.round(1000/median)));document.documentElement.dataset.displayHz=String(hz);document.documentElement.style.setProperty('--measured-refresh-hz',hz);document.documentElement.classList.toggle('high-refresh-display',hz>=100)}requestAnimationFrame(tick)})();
 </script>
 </body></html>
