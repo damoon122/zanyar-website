@@ -20,7 +20,7 @@ function doPost(e) {
   }
 
   const clean = (value, max) =>
-    String(value || "").replace(/[\\u0000-\\u001f\\u007f]/g, " ").trim().slice(0, max);
+    String(value || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 
   const name = clean(p.name, 80);
   const email = clean(p.email, 120);
@@ -28,7 +28,7 @@ function doPost(e) {
   const category = clean(p.category, 80);
   const message = clean(p.message, 2500);
 
-  if (!nonce || !name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) ||
+  if (!nonce || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       !category || message.length < 5) {
     return respond({ type: "ticket-error", message: "Please check the form and try again." });
   }
@@ -51,11 +51,11 @@ function doPost(e) {
       subject: "New website ticket: " + ticketId,
       body:
         "Ticket: " + ticketId +
-        "\\nName: " + name +
-        "\\nEmail: " + email +
-        "\\nPhone: " + (phone || "Not provided") +
-        "\\nTopic: " + category +
-        "\\n\\nMessage:\\n" + message
+        "\nName: " + name +
+        "\nEmail: " + email +
+        "\nPhone: " + (phone || "Not provided") +
+        "\nTopic: " + category +
+        "\n\nMessage:\n" + message
     });
 
     cache.put(emailKey, "1", 60);
