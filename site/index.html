@@ -79,6 +79,23 @@ h1 em{color:#91f39a;text-shadow:0 0 55px #5cdb6d30}
 @media(max-width:850px){.hero-art{right:-18%;width:78vw;opacity:.48}.hero:after{background:linear-gradient(90deg,#050d07f5 0%,#050d07d8 68%,#050d0790)}.info{min-height:250px}}
 @media(max-width:560px){.site-nav{height:72px;padding-inline:18px}.hero{padding-top:125px}.hero-art{right:-48%;width:110vw;opacity:.36}.hero h1{font-size:clamp(4.8rem,20vw,7.5rem)}.hero-sub{font-size:14px}.section{padding:100px 21px}.statement-wrap{padding:30px 23px}.statement{font-size:2.45rem}.info{min-height:225px}.cta{padding:50px 26px}}
 @media(prefers-reduced-motion:reduce){.statement-wrap:after{animation:none}}
+
+/* --- Frame-pacing and compositor polish --- */
+html{scroll-behavior:auto}
+.progress{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.hero:before{filter:none;will-change:transform,opacity}
+.hero-art,.orbit,.orbit-two,.ticker-track,.scroll-cue span{backface-visibility:hidden;transform:translateZ(0)}
+.orbit,.orbit-two{will-change:transform}
+body:before{opacity:0}
+.site-nav.scrolled,.lang-switch{backdrop-filter:none;-webkit-backdrop-filter:none}
+.sigil,.hero-art{filter:none}
+.statement-wrap:after{will-change:transform}
+.cursor-dot,.cursor-ring{left:0;top:0;will-change:transform;backface-visibility:hidden}
+.cursor-ring{transition:background .2s,border-color .2s}
+.cursor-ring.hover{width:34px;height:34px;background:#69d66b12}
+.info,.button-primary,.nav-link,.text-link{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media(hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+@media(prefers-reduced-motion:reduce){.hero:before,.orbit,.orbit-two,.ticker-track,.scroll-cue span,.statement-wrap:after{animation:none!important}.cursor-dot,.cursor-ring{display:none!important}}
 </style>
 </head>
 <body>
@@ -99,13 +116,12 @@ fa:{eyebrow:'مشاور بیمه · با نگاهی دقیق و انسانی',he
 };
 function setLang(lang){const t=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.body.classList.toggle('fa',lang==='fa');$('#lang-en').classList.toggle('active',lang==='en');$('#lang-fa').classList.toggle('active',lang==='fa');const map={eyebrow:'eyebrow',heroSub:'heroSub',heroButton:'heroButton',discoverLink:'discoverLink',heroIndex:'heroIndex',scrollCue:'scrollCue',navApproach:'navApproach',navServices:'navServices',navContact:'navContact',approachLabel:'approachLabel',approachNote:'approachNote',statementFoot:'statementFoot',servicesLabel:'servicesLabel',servicesNote:'servicesNote',card1h:'c1h',card1p:'c1p',card2h:'c2h',card2p:'c2p',card3h:'c3h',card3p:'c3p',ctaLabel:'ctaLabel',ctaText:'ctaText',ticketLinkText:'ticket',footerContact:'footerContact'};Object.entries(map).forEach(([id,k])=>$('#'+id).textContent=t[k]);$('#approachTitle').innerHTML=t.approachTitle;$('#servicesTitle').innerHTML=t.servicesTitle;$('#ctaTitle').innerHTML=t.ctaTitle;$('#footerCopy').textContent=t.footerLine.replace('YEAR',year.textContent);$('#tickerTrack').innerHTML=[...t.ticker,...t.ticker].map(x=>'<span class="ticker-item">'+x+'</span>').join('');$('#statement').textContent=lang==='fa'?$('#statement').dataset.fa:$('#statement').dataset.en;wrapWords();}function wrapWords(){const el=$('#statement');el.innerHTML=el.textContent.split(/\s+/).map(w=>'<span class="word">'+w+'</span>').join(' ')}
 $('#lang-en').addEventListener('click',()=>setLang('en'));$('#lang-fa').addEventListener('click',()=>setLang('fa'));setLang('en');
-const nav=$('#siteNav'),progress=$('#progress');function scrollUpdate(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%';nav.classList.toggle('scrolled',scrollY>24)}addEventListener('scroll',scrollUpdate,{passive:true});scrollUpdate();
+const nav=$('#siteNav'),progress=$('#progress');let scrollRaf=0;function scrollUpdate(){if(scrollRaf)return;scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max?Math.min(1,Math.max(0,scrollY/max)):0})`;nav.classList.toggle('scrolled',scrollY>24)})}addEventListener('scroll',scrollUpdate,{passive:true});scrollUpdate();
 if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.13});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));const wordsIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.word').forEach((w,i)=>setTimeout(()=>w.classList.add('on'),i*45));wordsIO.unobserve(e.target)}}),{threshold:.3});wordsIO.observe($('#statement'))}
-const dot=$('#cursorDot'),ring=$('#cursorRing');if(matchMedia('(hover:hover) and (pointer:fine)').matches){let x=0,y=0,rx=0,ry=0;addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px'});let lastFrame=0;function follow(now){const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):1/60;lastFrame=now;const blend=1-Math.exp(-12*dt);rx+=(x-rx)*blend;ry+=(y-ry)*blend;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(follow)}requestAnimationFrame(follow);document.querySelectorAll('a,button,.info').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('hover'));el.addEventListener('mouseleave',()=>ring.classList.remove('hover'))})}
+const dot=$('#cursorDot'),ring=$('#cursorRing');if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let x=0,y=0,rx=0,ry=0,last=0,raf=0;const move=e=>{x=e.clientX;y=e.clientY;dot.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;if(!raf)raf=requestAnimationFrame(follow)};function follow(now){const dt=last?Math.min((now-last)/1000,.05):1/60;last=now;const blend=1-Math.exp(-22*dt);rx+=(x-rx)*blend;ry+=(y-ry)*blend;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%) scale(${ring.classList.contains('hover')?1.45:1})`;if(Math.abs(x-rx)+Math.abs(y-ry)>.15){raf=requestAnimationFrame(follow)}else{raf=0;last=0}}addEventListener('pointermove',move,{passive:true});document.querySelectorAll('a,button,.info').forEach(el=>{el.addEventListener('pointerenter',()=>ring.classList.add('hover'));el.addEventListener('pointerleave',()=>ring.classList.remove('hover'))})}
 document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('mousemove',e=>{if(innerWidth<700)return;const r=el.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;el.style.transform='translate('+dx*.1+'px,'+dy*.16+'px)'});el.addEventListener('mouseleave',()=>el.style.transform='')});
 
-// Estimate the active display refresh cadence. requestAnimationFrame is already synchronized by the browser compositor; this measurement lets motion tuning respond to the actual delivered frame cadence.
-(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let samples=[],last=0,frames=0;function tick(t){if(last){const d=t-last;if(d>4&&d<40)samples.push(d)}last=t;frames++;if(frames<100){requestAnimationFrame(tick);return}samples.sort((a,b)=>a-b);const median=samples.length?samples[Math.floor(samples.length/2)]:16.67;const hz=Math.max(30,Math.min(240,Math.round(1000/median)));document.documentElement.dataset.displayHz=String(hz);document.documentElement.style.setProperty('--measured-refresh-hz',hz);document.documentElement.classList.toggle('high-refresh-display',hz>=100)}requestAnimationFrame(tick)})();
+// The browser schedules animation frames against its compositor; no fake refresh-rate lock is applied.
 })();
 </script>
 </body></html>
