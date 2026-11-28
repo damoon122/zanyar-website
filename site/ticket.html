@@ -43,6 +43,13 @@ button:disabled{opacity:.6}
 footer{color:#829a81;letter-spacing:.14em;padding-top:8px}
 @media(min-width:720px){#ticketForm{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}#ticketForm>div:nth-child(5){grid-column:1/-1}#ticketForm>.trap{display:none}#ticketForm>.hint,#ticketForm>button,#ticketForm>.status{grid-column:1/-1}}
 @media(max-width:600px){.serif{font-size:3.6rem}.panel{padding:25px 19px}}
+
+/* --- Frame-pacing and compositor polish --- */
+html{scroll-behavior:auto}
+body:after{filter:none}
+.lang-switch{backdrop-filter:none;-webkit-backdrop-filter:none}
+main{animation-duration:.55s}
+@media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -89,7 +96,6 @@ addEventListener('message',e=>{
  button.disabled=false;
 });
 
-// Estimate the active display refresh cadence. requestAnimationFrame is already synchronized by the browser compositor; this measurement lets motion tuning respond to the actual delivered frame cadence.
-(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let samples=[],last=0,frames=0;function tick(t){if(last){const d=t-last;if(d>4&&d<40)samples.push(d)}last=t;frames++;if(frames<100){requestAnimationFrame(tick);return}samples.sort((a,b)=>a-b);const median=samples.length?samples[Math.floor(samples.length/2)]:16.67;const hz=Math.max(30,Math.min(240,Math.round(1000/median)));document.documentElement.dataset.displayHz=String(hz);document.documentElement.style.setProperty('--measured-refresh-hz',hz);document.documentElement.classList.toggle('high-refresh-display',hz>=100)}requestAnimationFrame(tick)})();
+// The browser schedules animation frames against its compositor; no fake refresh-rate lock is applied.
 </script>
 </body></html>
